@@ -101,3 +101,9 @@ Commit: `memeriksa kesiapan basis data dan tabel kontak P12`# pertemuan-12
 - Hanya nilai HTML atau CSS yang diterima, lalu digabung dengan implode().
 - Pengujian: (tulis hasil untuk satu topik, dua topik, dan tanpa topik).
 - var_dump sementara sudah dihapus dan data-validation dikembalikan ke "contact".
+
+## D.6 Pengujian validasi dan normalisasi
+- Validasi JavaScript dinonaktifkan sementara (data-validation="nonaktif") agar data sampai ke PHP.
+- Data valid: (tulis hasil $errors).
+- Data tidak valid: (tulis masukan dan pesan yang muncul untuk tiap kasus).
+- var_dump sementara dihapus dan data-validation dikembalikan ke "contact".

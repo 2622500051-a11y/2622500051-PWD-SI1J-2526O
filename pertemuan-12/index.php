@@ -73,7 +73,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // PENGUJIAN SEMENTARA D.3: hapus tanda // di depan baris di bawah untuk
     // melihat hasil normalisasi, lalu beri // lagi atau hapus setelah selesai uji.
-    // var_dump($nama, $email, $semesterForm, $tanggal, $jenisPesan, $prodi, $pesan); exit;
+    var_dump($nama, $email, $semesterForm, $tanggal, $jenisPesan, $prodi, $pesan); exit;
 
     // D.4 Validasi sisi peladen.
 
@@ -136,11 +136,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // PENGUJIAN SEMENTARA D.4: hapus tanda // di depan baris di bawah untuk
     // melihat daftar kesalahan, lalu beri // lagi atau hapus setelah selesai uji.
-    // var_dump($errors); exit;
+     var_dump($errors); exit;
 
     // PENGUJIAN SEMENTARA D.5: hapus tanda // di depan baris di bawah untuk
     // melihat hasil pilihan checkbox, lalu beri // lagi atau hapus setelah selesai uji.
-    // var_dump($minatValid, $minat, $errors); exit;
+    var_dump($minatValid, $minat, $errors); exit;
 }
 // =====================================================================
 // Akhir blok P12 (D.2)
@@ -296,7 +296,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
         <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
       </p>
 
-      <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
+      <form id="contactForm" class="js-contact-form" data-validation="nonaktif" action="index.php" method="post" novalidate>
         <p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
         <div class="form-group">
