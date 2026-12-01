@@ -25,7 +25,7 @@ sisi peladen, pola Post-Redirect-Get (PRG), flash message, dan old input berbasi
 | D.6 | Uji validasi dan normalisasi | Selesai |
 | E | INSERT dengan Prepared Statement | Selesai |
 | F | PRG, flash message, old input | Selesai |
-| G | Ekspor basis data dan pengumpulan | [ISI setelah selesai] |
+| G | Ekspor basis data dan pengumpulan | Selesai |
 
 ---
 
@@ -83,13 +83,28 @@ sisi peladen, pola Post-Redirect-Get (PRG), flash message, dan old input berbasi
 4. **Pengamanan keluaran**: pesan ditampilkan melalui `bersihkan()` (`htmlspecialchars`).
 5. **CSS**: kelas `.form-feedback-success` dan `.form-feedback-error` ditambahkan pada `style.css`.
 
-Hasil pengujian (isi sesuai yang Anda amati):
-- Data valid, pesan keberhasilan tampil: [ISI: ya/tidak]
-- Muat ulang (F5) tidak mengirim ulang POST: [ISI: ya/tidak]
-- Data tidak valid, pesan kesalahan tampil dan nilai formulir tetap terisi: [ISI: ya/tidak]
-- `data-validation` dikembalikan ke `contact`: [ISI: ya/tidak]
+Hasil pengujian:
+- Data valid: pesan keberhasilan "Data berhasil disimpan ke database." tampil pada bagian Kontak dan record baru tersimpan di tabel.
+- Muat ulang halaman (F5) setelah pengiriman: tidak ada pengiriman ulang data POST, sehingga data tidak tersimpan ganda (PRG berfungsi).
+- Data tidak valid (`data-validation` diubah sementara menjadi `nonaktif`): peramban kembali ke formulir, pesan kesalahan tampil, dan nilai yang telah diisi tetap terisi kembali (old input).
+- Atribut `data-validation` sudah dikembalikan ke `contact`, dan seluruh `var_dump` pengujian sudah dinonaktifkan.
 
 ## G. Berkas yang Dikumpulkan
 
 - `index.php`, `koneksi.php`, `fungsi.php`, `script.js`, `style.css`, `README.md`
 - `db_pwd_2622500051.sql` (ekspor struktur tabel dan data terbaru)
+
+## Riwayat Commit Utama
+
+- menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline
+- menyiapkan direktori dan lingkungan pengembangan pertemuan-12
+- memeriksa kesiapan basis data dan tabel kontak P12
+- mengaktifkan session pada halaman utama P12
+- menambahkan pemeriksaan metode POST pada P12
+- mengambil dan menormalisasi data formulir P12
+- menerapkan validasi sisi peladen pada formulir P12
+- mengolah dan memvalidasi pilihan checkbox P12
+- menguji validasi dan normalisasi data formulir P12
+- menguji penyimpanan data dan penanganan INSERT P12
+- Menerapkan PRG flash message dan old input P12
+- memperbarui README dan ekspor basis data P12
