@@ -71,3 +71,8 @@ Commit: `memeriksa kesiapan basis data dan tabel kontak P12`# pertemuan-12
 - Ditambahkan $errors = [] dan kondisi $_SERVER["REQUEST_METHOD"] === "POST".
 - Akses halaman biasa (GET) tidak menjalankan pemrosesan formulir.
 - Pengiriman formulir dengan tombol Kirim terkirim sebagai POST.
+
+## D.3 Pengambilan dan normalisasi data formulir
+- Data teks diambil dari $_POST dengan ?? null, is_string(), dan trim().
+- Pengujian: nama "   Budi   " diproses menjadi "Budi" (spasi di awal/akhir hilang).
+- var_dump sementara sudah dihapus dan data-validation dikembalikan ke "contact".
