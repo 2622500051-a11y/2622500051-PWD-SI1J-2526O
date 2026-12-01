@@ -3,106 +3,71 @@ session_start(); # P12
 require_once("fungsi.php");
 require_once("koneksi.php"); # P11
 
-require_once("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak dimuat berulang kali.
-#P11
-require_once("koneksi.php");
-
-// P11: Mengambil data kontak dari basis data menggunakan operasi READ.
-$sql = "SELECT * FROM tbl_kontak_2622500051";
+// P11
+$sql = "SELECT * FROM tbl_kontak_nim"; // GANTI dengan nama tabel Anda jika berbeda
 $hasil = mysqli_query($koneksi, $sql);
 
-// P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
-  die("Kueri SELECT gagal dijalankan.");
+    die("Kueri SELECT gagal dijalankan.");
 }
 
-// P11: Mengambil hasil kueri sebagai larik asosiatif.
+// P11
 $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) {
-  $dataKontak[] = $baris;
+    $dataKontak[] = $baris;
 }
 
-// P11: Pengujian sementara hasil pengambilan data.
-/* echo "<pre>";
-var_dump($dataKontak);
-echo "</pre>"; */
+// =====================================================================
+// P12: Mengambil dan memvalidasi data formulir.   <-- BLOK BARU (D.2)
+// Letaknya: SETELAH kode P11 di atas, SEBELUM komentar // P6 di bawah.
+// =====================================================================
+$errors = [];
 
-// P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-  $nama = trim((string) ($_POST["nama"] ?? ""));
-  $email = trim((string) ($_POST["email"] ?? ""));
-  $semesterForm = trim((string) ($_POST["semester"] ?? ""));
-  $tanggal = trim((string) ($_POST["tanggal"] ?? ""));
-  $jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? ""));
-  $minat = $_POST["minat"] ?? [];
-  $prodi = trim((string) ($_POST["prodi"] ?? ""));
-  $pesan = trim((string) ($_POST["pesan"] ?? ""));
-
-  // Checkbox dapat mengirimkan lebih dari satu nilai.
-  if (!is_array($minat)) {
-    $minat = [];
-  }
-
-  // Menyimpan semua data formulir ke dalam satu larik asosiatif di session.
-  $_SESSION["form_data"] = [
-    "nama"        => $nama,
-    "email"       => $email,
-    "semester"    => $semesterForm,
-    "tanggal"     => $tanggal,
-    "jenis_pesan" => $jenisPesan,
-    "minat"       => $minat,
-    "prodi"       => $prodi,
-    "pesan"       => $pesan,
-  ];
-
-  // PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
-  header("Location: index.php#contact");
-  exit;
+    // Pemrosesan data formulir dilakukan di dalam blok ini.
 }
+// =====================================================================
+// Akhir blok P12 (D.2)
+// =====================================================================
 
-// P6: PHP dasar dan pemrograman sisi peladen
-// Bagian 1: Variabel dan konstanta
+// P6
 $nim = "2622500051";
-$namaMahasiswa = "Serin Ariestia Rafka"; // ganti jika nama Anda berbeda
+$namaMahasiswa = "ISI NAMA ANDA";
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
-$semester = 1; // sesuaikan dengan semester Anda
+$semester = 4;
 $ipk = 3.75;
 $statusAktif = true;
 $catatanTambahan = null;
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
 const PROFIL_GITHUB = "2622500051-a11y";
-
-// Bagian 2: Operator
 $batasSemester = 8;
 $sisaSemester = $batasSemester - $semester;
 $semesterValid = $semester >= 1 && $semester <= $batasSemester;
 $statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu diperiksa";
 
-// Bagian 3: Percabangan if-elseif-else
 if ($semester < 3) {
-  $keteranganSemester = "Semester awal";
+    $keteranganSemester = "Semester awal";
 } elseif ($semester <= 6) {
-  $keteranganSemester = "Semester menengah";
+    $keteranganSemester = "Semester menengah";
 } else {
-  $keteranganSemester = "Semester akhir";
+    $keteranganSemester = "Semester akhir";
 }
 
 $namaProdi = ($programStudi == "SI") ? "Sistem Informasi" : (($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
 
-// Bagian 4: Percabangan switch-case-default
 switch ($programStudi) {
-  case "SI":
-    $fokusProgramStudi = "Sistem informasi dan proses bisnis";
-    break;
-  case "TI":
-    $fokusProgramStudi = "Komputasi dan pengembangan perangkat lunak";
-    break;
-  default:
-    $fokusProgramStudi = "Belum ditentukan";
+    case "SI":
+        $fokusProgramStudi = "Sistem informasi dan proses bisnis";
+        break;
+    case "TI":
+        $fokusProgramStudi = "Komputasi dan pengembangan perangkat lunak";
+        break;
+    default:
+        $fokusProgramStudi = "Belum ditentukan";
 }
 
-// P9: Larik terindeks untuk menyimpan teknologi web yang dipelajari.
+// P9
 $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 ?>
 <!doctype html>
@@ -161,37 +126,33 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
         <h3>Target Belajar (Perulangan for)</h3>
         <ol>
           <?php
-          // Perulangan for tanpa larik; materi larik dibahas pada P9.
           for ($i = 1; $i <= 5; $i++) {
-            echo "<li>Target belajar ke-" . $i . ": ";
-            switch ($i) {
-              case 1:
-                echo "Memahami sintaks dasar PHP.";
-                break;
-              case 2:
-                echo "Menggunakan variabel dan konstanta.";
-                break;
-              case 3:
-                echo "Menerapkan operator dan percabangan.";
-                break;
-              case 4:
-                echo "Menggunakan perulangan for dan while.";
-                break;
-              default:
-                echo "Belum dipetakan";
-                break;
-            }
-            echo "</li>";
+              echo "<li>Target belajar ke-" . $i . ": ";
+              switch ($i) {
+                  case 1:
+                      echo "Memahami sintaks dasar PHP.";
+                      break;
+                  case 2:
+                      echo "Menggunakan variabel dan konstanta.";
+                      break;
+                  case 3:
+                      echo "Menerapkan operator dan percabangan.";
+                      break;
+                  case 4:
+                      echo "Menggunakan perulangan for dan while.";
+                      break;
+                  default:
+                      echo "Belum dipetakan";
+                      break;
+              }
+              echo "</li>";
           }
           ?>
         </ol>
 
-        <!-- P9: contoh penggunaan array terindeks -->
+        <!-- P9 -->
         <h3>Teknologi Web yang Dipelajari</h3>
-        <p>
-          Teknologi pertama yang dipelajari:
-          <?= bersihkan($teknologiWeb[0]); ?>
-        </p>
+        <p>Teknologi pertama yang dipelajari: <?= bersihkan($teknologiWeb[0]); ?></p>
         <p>Daftar teknologi yang dipelajari:</p>
         <ul>
           <?php foreach ($teknologiWeb as $teknologi): ?>
@@ -204,8 +165,8 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
           <?php
           $nomorSemester = 1;
           while ($nomorSemester <= 3) {
-            echo "<li>Semester " . $nomorSemester . "</li>";
-            $nomorSemester++;
+              echo "<li>Semester " . $nomorSemester . "</li>";
+              $nomorSemester++;
           }
           ?>
         </ol>
@@ -220,6 +181,8 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
       </p>
 
       <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
+        <p class="form-feedback" data-form-feedback aria-live="polite"></p>
+
         <div class="form-group">
           <label for="nama">Nama Lengkap</label><br />
           <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
@@ -272,16 +235,13 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
         <button type="submit">Kirim</button>
         <button type="reset">Batal</button>
-        <p class="form-feedback" data-form-feedback aria-live="polite"></p>
       </form>
 
       <article id="hasilKontak" class="submission-result" aria-live="polite">
         <h3>Data Kontak dari Basis Data</h3>
         <?php if (count($dataKontak) > 0): ?>
-          <!-- Perulangan foreach untuk menampilkan data kontak. -->
           <?php foreach ($dataKontak as $data): ?>
             <section>
-              <!-- Data kontak ditampilkan di sini. -->
               <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
               <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
               <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>

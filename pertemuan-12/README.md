@@ -66,3 +66,8 @@ Commit: `memeriksa kesiapan basis data dan tabel kontak P12`# pertemuan-12
 ## D.1 Session
 - session_start() ditambahkan di bagian awal index.php, sebelum require_once dan keluaran HTML.
 - Halaman tampil normal tanpa error.
+
+## D.2 Pemeriksaan metode POST
+- Ditambahkan $errors = [] dan kondisi $_SERVER["REQUEST_METHOD"] === "POST".
+- Akses halaman biasa (GET) tidak menjalankan pemrosesan formulir.
+- Pengiriman formulir dengan tombol Kirim terkirim sebagai POST.
