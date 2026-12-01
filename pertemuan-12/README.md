@@ -80,3 +80,18 @@ Commit: `memeriksa kesiapan basis data dan tabel kontak P12`# pertemuan-12
 ## D.3 Pengambilan dan normalisasi data formulir
 - Data teks diambil dari $_POST dengan ?? null, is_string(), dan trim().
 - Pengujian: (tulis hasil var_dump Anda, misalnya nama "   Budi   " menjadi "Budi").
+
+## D.4 Validasi sisi peladen
+
+| No | Data | Aturan |
+|---|---|---|
+| 1 | nama | 3 sampai 50 karakter |
+| 2 | email | format valid (filter_var) |
+| 3 | semester | bilangan bulat 1 sampai 14 |
+| 4 | tanggal | format YYYY-MM-DD dan checkdate() |
+| 5 | jenis pesan | pertanyaan atau saran |
+| 6 | prodi | SI atau TI |
+| 7 | pesan | wajib diisi, maksimal 300 karakter |
+
+- Pengujian: (tulis masukan yang Anda coba dan isi $errors yang muncul).
+- var_dump sementara sudah dihapus dan data-validation dikembalikan ke "contact".
