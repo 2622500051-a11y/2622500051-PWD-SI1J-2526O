@@ -113,3 +113,9 @@ Commit: `memeriksa kesiapan basis data dan tabel kontak P12`# pertemuan-12
 - Menggunakan mysqli_prepare, mysqli_stmt_bind_param ("ssisssss"), mysqli_stmt_execute, mysqli_stmt_close.
 - Pengujian data valid: (tulis hasil, misalnya satu record baru muncul di phpMyAdmin dengan id ...).
 - Penanganan kegagalan INSERT: diperiksa pada kode (blok else), tidak dipaksakan dengan merusak tabel.
+
+## F. PRG, Flash Message, dan Old Input
+1. Penerapan PRG: setelah POST, header("Location: index.php#contact") mengalihkan ke halaman GET.
+2. Session menyimpan flash message (status_validasi dan form_errors) lalu dihapus setelah ditampilkan.
+3. Old input disimpan di $_SESSION["old_input"] dan ditampilkan kembali dengan htmlspecialchars().
+4. Hasil pengujian: (tulis hasil data valid, F5 tidak kirim ulang, data tidak valid, nilai formulir pulih).
