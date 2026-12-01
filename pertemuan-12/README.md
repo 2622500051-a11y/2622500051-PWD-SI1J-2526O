@@ -1,121 +1,95 @@
 # Pertemuan 12 - CRUD CREATE: Penyimpanan Data dengan MySQLi Prepared Statement
 
 Mata Kuliah : Pemrograman Web Dasar (IS205)
+Mahasiswa   : Serin Ariestia Rafka (2622500051)
 Repositori  : 2622500051-PWD-SI1J-2526O
+
+## Ringkasan
+
+Pada P12 aplikasi dikembangkan dari artefak P11 (operasi READ) menjadi aplikasi yang dapat menyimpan data
+formulir Kontak ke tabel MySQL (operasi CREATE) menggunakan MySQLi Prepared Statement, dilengkapi validasi
+sisi peladen, pola Post-Redirect-Get (PRG), flash message, dan old input berbasis session.
 
 ## Progres Pengerjaan
 
-| Tahap | Bagian Modul | Status |
+| Bagian | Materi | Status |
 |---|---|---|
-| 1 | B.1 Baseline | Selesai |
-| 2 | B.2 Direktori dan lingkungan | Selesai |
-| 3 | B.3 Basis data dan tabel kontak | Selesai |
-| 4 | D. Session, POST, validasi | Belum dikerjakan |
-| 5 | E. INSERT Prepared Statement | Belum dikerjakan |
-| 6 | F. PRG, flash message, old input | Belum dikerjakan |
+| B.1 | Baseline P11 ke P12 | Selesai |
+| B.2 | Direktori dan lingkungan | Selesai |
+| B.3 | Basis data dan tabel kontak | Selesai |
+| D.1 | Session | Selesai |
+| D.2 | Pemeriksaan metode POST | Selesai |
+| D.3 | Pengambilan dan normalisasi data | Selesai |
+| D.4 | Validasi sisi peladen | Selesai |
+| D.5 | Pilihan checkbox | Selesai |
+| D.6 | Uji validasi dan normalisasi | Selesai |
+| E | INSERT dengan Prepared Statement | Selesai |
+| F | PRG, flash message, old input | Selesai |
+| G | Ekspor basis data dan pengumpulan | [ISI setelah selesai] |
 
 ---
 
-## B.1 Kondisi Awal dan Verifikasi Baseline
+## B. Persiapan
 
-- Seluruh berkas dan direktori `pertemuan-11` disalin ke `pertemuan-12`.
-- Direktori `pertemuan-11` tidak diubah.
-- Aplikasi dibuka melalui peramban dan diperiksa:
-  - Tampilan profil tampil.
-  - Navigasi berfungsi.
-  - Formulir Kontak tampil.
-  - Data kontak dari tabel kontak tampil (READ dari P11).
-- Hasil: baseline P12 berfungsi seperti P11.
+- Artefak `pertemuan-11` disalin ke `pertemuan-12` sebagai baseline, `pertemuan-11` tidak diubah.
+- Lingkungan: Laragon (Apache dan MySQL berjalan).
+- Alamat aplikasi: `http://localhost/pwd/2622500051-PWD-SI1J-2526O/pertemuan-12/`
+- Basis data: `db_pwd_2622500051`
+- Tabel: `tbl_kontak_2622500051` (9 atribut: id, nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan;
+  `id` primary key dengan AUTO_INCREMENT).
 
-Commit: `menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline`
+## D. Pemrosesan dan Validasi Data Formulir
 
-## B.2 Direktori dan Lingkungan Pengembangan
-
-- Lingkungan: Laragon (Apache dan MySQL dijalankan dengan Start All).
-- Lokasi proyek: `[ISI: path folder pertemuan-12 di komputer Anda]`
-- Alamat aplikasi: `[ISI: URL localhost yang Anda buka]`
-- Hasil: Apache dan MySQL berjalan, aplikasi P12 dapat diakses, dan kelengkapan berkas sesuai struktur.
-
-Commit: `menyiapkan direktori dan lingkungan pengembangan pertemuan-12`
-
-## B.3 Pemeriksaan Basis Data dan Tabel Kontak
-
-- Pemeriksaan melalui phpMyAdmin.
-- Basis data: `[ISI: nama basis data]`
-- Tabel: `[ISI: nama tabel]`
-- Struktur tabel (9 atribut):
-
-| No. | Atribut | Tipe Data |
-|---|---|---|
-| 1 | id | int |
-| 2 | nama | varchar(50) |
-| 3 | email | varchar(255) |
-| 4 | semester | tinyint |
-| 5 | tanggal | date |
-| 6 | jenis_pesan | varchar(20) |
-| 7 | minat | varchar(50) |
-| 8 | prodi | varchar(2) |
-| 9 | pesan | varchar(300) |
-
-- `id` berfungsi sebagai primary key dengan AUTO_INCREMENT.
-- Data kontak tampil pada tab Browse.
-- Hasil: `[ISI: sesuai / sebutkan jika ada perbedaan]`
-
-Commit: `memeriksa kesiapan basis data dan tabel kontak P12`# pertemuan-12
-
-## D.1 Session
-- session_start() ditambahkan di bagian awal index.php, sebelum require_once dan keluaran HTML.
-- Halaman tampil normal tanpa error.
-
-## D.2 Pemeriksaan metode POST
-- Ditambahkan $errors = [] dan kondisi $_SERVER["REQUEST_METHOD"] === "POST".
-- Akses halaman biasa (GET) tidak menjalankan pemrosesan formulir.
-- Pengiriman formulir dengan tombol Kirim terkirim sebagai POST.
-
-## D.3 Pengambilan dan normalisasi data formulir
-- Data teks diambil dari $_POST dengan ?? null, is_string(), dan trim().
-- Pengujian: nama "   Budi   " diproses menjadi "Budi" (spasi di awal/akhir hilang).
-- var_dump sementara sudah dihapus dan data-validation dikembalikan ke "contact".
-
-## D.3 Pengambilan dan normalisasi data formulir
-- Data teks diambil dari $_POST dengan ?? null, is_string(), dan trim().
-- Pengujian: (tulis hasil var_dump Anda, misalnya nama "   Budi   " menjadi "Budi").
-
-## D.4 Validasi sisi peladen
+- `session_start()` ditulis di bagian awal `index.php`, sebelum `require_once` dan keluaran HTML.
+- Pemrosesan hanya berjalan ketika `$_SERVER["REQUEST_METHOD"] === "POST"`.
+- Data teks diambil dari `$_POST` dengan `?? null`, `is_string()`, dan `trim()`.
+- Validasi sisi peladen:
 
 | No | Data | Aturan |
 |---|---|---|
 | 1 | nama | 3 sampai 50 karakter |
-| 2 | email | format valid (filter_var) |
+| 2 | email | format valid (`filter_var`) |
 | 3 | semester | bilangan bulat 1 sampai 14 |
-| 4 | tanggal | format YYYY-MM-DD dan checkdate() |
-| 5 | jenis pesan | pertanyaan atau saran |
-| 6 | prodi | SI atau TI |
+| 4 | tanggal | format YYYY-MM-DD dan `checkdate()` |
+| 5 | jenis pesan | `pertanyaan` atau `saran` |
+| 6 | prodi | `SI` atau `TI` |
 | 7 | pesan | wajib diisi, maksimal 300 karakter |
 
-- Pengujian: (tulis masukan yang Anda coba dan isi $errors yang muncul).
-- var_dump sementara sudah dihapus dan data-validation dikembalikan ke "contact".
+- Checkbox `minat[]` diperiksa dengan `is_array()`, `foreach`, dan `in_array()` (hanya `HTML` atau `CSS`),
+  lalu digabung dengan `implode(", ", ...)`. Minimal satu topik harus dipilih.
+- Pengujian: `data-validation` diubah sementara menjadi `nonaktif` agar data sampai ke PHP, lalu dikembalikan
+  ke `contact`. Data valid menghasilkan `$errors` kosong, data tidak valid menghasilkan pesan sesuai aturan
+  yang dilanggar. Hasil pengujian sesuai yang diharapkan.
 
-## D.5 Pengolahan pilihan checkbox
-- Nilai minat[] diterima sebagai larik, diperiksa dengan is_array(), foreach, dan in_array().
-- Hanya nilai HTML atau CSS yang diterima, lalu digabung dengan implode().
-- Pengujian: (tulis hasil untuk satu topik, dua topik, dan tanpa topik).
-- var_dump sementara sudah dihapus dan data-validation dikembalikan ke "contact".
+## E. Penyimpanan Data dengan MySQLi Prepared Statement
 
-## D.6 Pengujian validasi dan normalisasi
-- Validasi JavaScript dinonaktifkan sementara (data-validation="nonaktif") agar data sampai ke PHP.
-- Data valid: (tulis hasil $errors).
-- Data tidak valid: (tulis masukan dan pesan yang muncul untuk tiap kasus).
-- var_dump sementara dihapus dan data-validation dikembalikan ke "contact".
-
-## E. Penyimpanan data dengan MySQLi Prepared Statement
-- Kueri INSERT 8 kolom dengan 8 placeholder (id tidak disertakan karena AUTO_INCREMENT).
-- Menggunakan mysqli_prepare, mysqli_stmt_bind_param ("ssisssss"), mysqli_stmt_execute, mysqli_stmt_close.
-- Pengujian data valid: (tulis hasil, misalnya satu record baru muncul di phpMyAdmin dengan id ...).
-- Penanganan kegagalan INSERT: diperiksa pada kode (blok else), tidak dipaksakan dengan merusak tabel.
+- Kueri: `INSERT INTO tbl_kontak_2622500051 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?)` (8 kolom, 8 placeholder; `id` tidak disertakan karena AUTO_INCREMENT).
+- Urutan fungsi: `mysqli_prepare()`, `mysqli_stmt_bind_param()` dengan tipe `"ssisssss"`
+  (semester bertipe integer), `mysqli_stmt_execute()`, lalu `mysqli_stmt_close()`.
+- Pengujian data valid: record baru tersimpan dan tampil pada tab Browse phpMyAdmin serta pada bagian
+  "Data Kontak dari Basis Data" di halaman (contoh: ID 6 dan ID 7).
+- Penanganan kegagalan INSERT: diperiksa pada kode (blok `else` pada `mysqli_prepare()` dan
+  `mysqli_stmt_execute()`). Kegagalan tidak dipaksakan dengan mengubah struktur tabel.
 
 ## F. PRG, Flash Message, dan Old Input
-1. Penerapan PRG: setelah POST, header("Location: index.php#contact") mengalihkan ke halaman GET.
-2. Session menyimpan flash message (status_validasi dan form_errors) lalu dihapus setelah ditampilkan.
-3. Old input disimpan di $_SESSION["old_input"] dan ditampilkan kembali dengan htmlspecialchars().
-4. Hasil pengujian: (tulis hasil data valid, F5 tidak kirim ulang, data tidak valid, nilai formulir pulih).
+
+1. **PRG**: setelah pemrosesan POST, `header("Location: index.php#contact"); exit;` mengalihkan ke halaman GET.
+2. **Flash message**: `$_SESSION["status_validasi"]` dan `$_SESSION["form_errors"]` diambil setelah redirect,
+   ditampilkan pada bagian Kontak, lalu dihapus dengan `unset()` agar hanya tampil sekali.
+3. **Old input**: `$_SESSION["old_input"]` mengisi kembali formulir ketika validasi atau penyimpanan gagal.
+   Nilai ditampilkan dengan `htmlspecialchars()`; radio, checkbox, select, dan textarea dipulihkan dengan
+   pemeriksaan nilai.
+4. **Pengamanan keluaran**: pesan ditampilkan melalui `bersihkan()` (`htmlspecialchars`).
+5. **CSS**: kelas `.form-feedback-success` dan `.form-feedback-error` ditambahkan pada `style.css`.
+
+Hasil pengujian (isi sesuai yang Anda amati):
+- Data valid, pesan keberhasilan tampil: [ISI: ya/tidak]
+- Muat ulang (F5) tidak mengirim ulang POST: [ISI: ya/tidak]
+- Data tidak valid, pesan kesalahan tampil dan nilai formulir tetap terisi: [ISI: ya/tidak]
+- `data-validation` dikembalikan ke `contact`: [ISI: ya/tidak]
+
+## G. Berkas yang Dikumpulkan
+
+- `index.php`, `koneksi.php`, `fungsi.php`, `script.js`, `style.css`, `README.md`
+- `db_pwd_2622500051.sql` (ekspor struktur tabel dan data terbaru)
