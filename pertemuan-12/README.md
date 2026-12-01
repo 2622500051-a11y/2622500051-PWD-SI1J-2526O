@@ -1,1 +1,64 @@
-# pertemuan-12
+# Pertemuan 12 - CRUD CREATE: Penyimpanan Data dengan MySQLi Prepared Statement
+
+Mata Kuliah : Pemrograman Web Dasar (IS205)
+Repositori  : 2622500051-PWD-SI1J-2526O
+
+## Progres Pengerjaan
+
+| Tahap | Bagian Modul | Status |
+|---|---|---|
+| 1 | B.1 Baseline | Selesai |
+| 2 | B.2 Direktori dan lingkungan | Selesai |
+| 3 | B.3 Basis data dan tabel kontak | Selesai |
+| 4 | D. Session, POST, validasi | Belum dikerjakan |
+| 5 | E. INSERT Prepared Statement | Belum dikerjakan |
+| 6 | F. PRG, flash message, old input | Belum dikerjakan |
+
+---
+
+## B.1 Kondisi Awal dan Verifikasi Baseline
+
+- Seluruh berkas dan direktori `pertemuan-11` disalin ke `pertemuan-12`.
+- Direktori `pertemuan-11` tidak diubah.
+- Aplikasi dibuka melalui peramban dan diperiksa:
+  - Tampilan profil tampil.
+  - Navigasi berfungsi.
+  - Formulir Kontak tampil.
+  - Data kontak dari tabel kontak tampil (READ dari P11).
+- Hasil: baseline P12 berfungsi seperti P11.
+
+Commit: `menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline`
+
+## B.2 Direktori dan Lingkungan Pengembangan
+
+- Lingkungan: Laragon (Apache dan MySQL dijalankan dengan Start All).
+- Lokasi proyek: `[ISI: path folder pertemuan-12 di komputer Anda]`
+- Alamat aplikasi: `[ISI: URL localhost yang Anda buka]`
+- Hasil: Apache dan MySQL berjalan, aplikasi P12 dapat diakses, dan kelengkapan berkas sesuai struktur.
+
+Commit: `menyiapkan direktori dan lingkungan pengembangan pertemuan-12`
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Pemeriksaan melalui phpMyAdmin.
+- Basis data: `[ISI: nama basis data]`
+- Tabel: `[ISI: nama tabel]`
+- Struktur tabel (9 atribut):
+
+| No. | Atribut | Tipe Data |
+|---|---|---|
+| 1 | id | int |
+| 2 | nama | varchar(50) |
+| 3 | email | varchar(255) |
+| 4 | semester | tinyint |
+| 5 | tanggal | date |
+| 6 | jenis_pesan | varchar(20) |
+| 7 | minat | varchar(50) |
+| 8 | prodi | varchar(2) |
+| 9 | pesan | varchar(300) |
+
+- `id` berfungsi sebagai primary key dengan AUTO_INCREMENT.
+- Data kontak tampil pada tab Browse.
+- Hasil: `[ISI: sesuai / sebutkan jika ada perbedaan]`
+
+Commit: `memeriksa kesiapan basis data dan tabel kontak P12`# pertemuan-12
