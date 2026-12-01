@@ -4,11 +4,16 @@ require_once("fungsi.php");
 require_once("koneksi.php"); # P11
 
 // P11
-$sql = "SELECT * FROM tbl_kontak_nim"; // GANTI dengan nama tabel Anda jika berbeda
+// >>> HANYA BARIS INI YANG PERLU ANDA SESUAIKAN: nama tabel persis dari phpMyAdmin <<<
+$namaTabel = "tbl_kontak_2622500051";
+
+$sql = "SELECT * FROM `$namaTabel`";
 $hasil = mysqli_query($koneksi, $sql);
 
 if (!$hasil) {
-    die("Kueri SELECT gagal dijalankan.");
+    // Pesan error MySQL ditampilkan sementara agar penyebab mudah ditemukan.
+    // Setelah aplikasi normal, ganti kembali menjadi: die("Kueri SELECT gagal dijalankan.");
+    die("Kueri SELECT gagal dijalankan: " . mysqli_error($koneksi));
 }
 
 // P11
@@ -57,6 +62,61 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // PENGUJIAN SEMENTARA D.3: hapus tanda // di depan baris di bawah untuk
     // melihat hasil normalisasi, lalu beri // lagi atau hapus setelah selesai uji.
     // var_dump($nama, $email, $semesterForm, $tanggal, $jenisPesan, $prodi, $pesan); exit;
+
+    // D.4 Validasi sisi peladen.
+
+    // 1. Validasi nama.
+    if (strlen($nama) < 3 || strlen($nama) > 50) {
+        $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
+    }
+
+    // 2. Validasi email.
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = "Alamat email tidak valid.";
+    }
+
+    // 3. Validasi semester.
+    $semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
+
+    if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) {
+        $errors[] = "Semester harus berupa angka 1 sampai 14.";
+    }
+
+    // 4. Validasi tanggal.
+    $tanggalValid = false;
+
+    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
+        $bagianTanggal = explode("-", $tanggal);
+
+        $tanggalValid = checkdate(
+            (int) $bagianTanggal[1],
+            (int) $bagianTanggal[2],
+            (int) $bagianTanggal[0]
+        );
+    }
+
+    if (!$tanggalValid) {
+        $errors[] = "Tanggal kunjungan tidak valid.";
+    }
+
+    // 5. Validasi jenis pesan.
+    if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
+        $errors[] = "Jenis pesan tidak valid.";
+    }
+
+    // 6. Validasi program studi.
+    if (!in_array($prodi, ["SI", "TI"], true)) {
+        $errors[] = "Program studi tidak valid.";
+    }
+
+    // 7. Validasi pesan.
+    if ($pesan === "" || strlen($pesan) > 300) {
+        $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
+    }
+
+    // PENGUJIAN SEMENTARA D.4: hapus tanda // di depan baris di bawah untuk
+    // melihat daftar kesalahan, lalu beri // lagi atau hapus setelah selesai uji.
+    // var_dump($errors); exit;
 }
 // =====================================================================
 // Akhir blok P12 (D.2)
@@ -64,7 +124,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 // P6
 $nim = "2622500051";
-$namaMahasiswa = "ISI NAMA ANDA";
+$namaMahasiswa = "Serin Ariestia Rafka";
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
 $semester = 4;
