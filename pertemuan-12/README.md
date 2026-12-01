@@ -62,3 +62,7 @@ Commit: `menyiapkan direktori dan lingkungan pengembangan pertemuan-12`
 - Hasil: `[ISI: sesuai / sebutkan jika ada perbedaan]`
 
 Commit: `memeriksa kesiapan basis data dan tabel kontak P12`# pertemuan-12
+
+## D.1 Session
+- session_start() ditambahkan di bagian awal index.php, sebelum require_once dan keluaran HTML.
+- Halaman tampil normal tanpa error.
