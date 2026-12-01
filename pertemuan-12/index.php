@@ -59,6 +59,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ? trim($_POST["pesan"])
         : "";
 
+    // D.5 Mengambil data checkbox.
+    $minatInput = $_POST["minat"] ?? [];
+    $minatValid = [];
+
+    if (is_array($minatInput)) {
+        foreach ($minatInput as $pilihan) {
+            if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+                $minatValid[] = $pilihan;
+            }
+        }
+    }
+
     // PENGUJIAN SEMENTARA D.3: hapus tanda // di depan baris di bawah untuk
     // melihat hasil normalisasi, lalu beri // lagi atau hapus setelah selesai uji.
     // var_dump($nama, $email, $semesterForm, $tanggal, $jenisPesan, $prodi, $pesan); exit;
@@ -104,6 +116,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Jenis pesan tidak valid.";
     }
 
+    // Validasi topik yang diminati (D.5).
+    if (count($minatValid) === 0) {
+        $errors[] = "Pilih minimal satu topik yang diminati.";
+    }
+
+    // Menggabungkan pilihan minat menjadi satu teks (D.5).
+    $minat = implode(", ", $minatValid);
+
     // 6. Validasi program studi.
     if (!in_array($prodi, ["SI", "TI"], true)) {
         $errors[] = "Program studi tidak valid.";
@@ -117,6 +137,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // PENGUJIAN SEMENTARA D.4: hapus tanda // di depan baris di bawah untuk
     // melihat daftar kesalahan, lalu beri // lagi atau hapus setelah selesai uji.
     // var_dump($errors); exit;
+
+    // PENGUJIAN SEMENTARA D.5: hapus tanda // di depan baris di bawah untuk
+    // melihat hasil pilihan checkbox, lalu beri // lagi atau hapus setelah selesai uji.
+    // var_dump($minatValid, $minat, $errors); exit;
 }
 // =====================================================================
 // Akhir blok P12 (D.2)

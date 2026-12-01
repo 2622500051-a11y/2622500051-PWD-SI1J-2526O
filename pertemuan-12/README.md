@@ -95,3 +95,9 @@ Commit: `memeriksa kesiapan basis data dan tabel kontak P12`# pertemuan-12
 
 - Pengujian: (tulis masukan yang Anda coba dan isi $errors yang muncul).
 - var_dump sementara sudah dihapus dan data-validation dikembalikan ke "contact".
+
+## D.5 Pengolahan pilihan checkbox
+- Nilai minat[] diterima sebagai larik, diperiksa dengan is_array(), foreach, dan in_array().
+- Hanya nilai HTML atau CSS yang diterima, lalu digabung dengan implode().
+- Pengujian: (tulis hasil untuk satu topik, dua topik, dan tanpa topik).
+- var_dump sementara sudah dihapus dan data-validation dikembalikan ke "contact".
