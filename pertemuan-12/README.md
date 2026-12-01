@@ -107,3 +107,9 @@ Commit: `memeriksa kesiapan basis data dan tabel kontak P12`# pertemuan-12
 - Data valid: (tulis hasil $errors).
 - Data tidak valid: (tulis masukan dan pesan yang muncul untuk tiap kasus).
 - var_dump sementara dihapus dan data-validation dikembalikan ke "contact".
+
+## E. Penyimpanan data dengan MySQLi Prepared Statement
+- Kueri INSERT 8 kolom dengan 8 placeholder (id tidak disertakan karena AUTO_INCREMENT).
+- Menggunakan mysqli_prepare, mysqli_stmt_bind_param ("ssisssss"), mysqli_stmt_execute, mysqli_stmt_close.
+- Pengujian data valid: (tulis hasil, misalnya satu record baru muncul di phpMyAdmin dengan id ...).
+- Penanganan kegagalan INSERT: diperiksa pada kode (blok else), tidak dipaksakan dengan merusak tabel.

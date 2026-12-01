@@ -73,7 +73,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // PENGUJIAN SEMENTARA D.3: hapus tanda // di depan baris di bawah untuk
     // melihat hasil normalisasi, lalu beri // lagi atau hapus setelah selesai uji.
-    var_dump($nama, $email, $semesterForm, $tanggal, $jenisPesan, $prodi, $pesan); exit;
+    // var_dump($nama, $email, $semesterForm, $tanggal, $jenisPesan, $prodi, $pesan); exit;
 
     // D.4 Validasi sisi peladen.
 
@@ -136,11 +136,80 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // PENGUJIAN SEMENTARA D.4: hapus tanda // di depan baris di bawah untuk
     // melihat daftar kesalahan, lalu beri // lagi atau hapus setelah selesai uji.
-     var_dump($errors); exit;
+    // var_dump($errors); exit;
 
     // PENGUJIAN SEMENTARA D.5: hapus tanda // di depan baris di bawah untuk
     // melihat hasil pilihan checkbox, lalu beri // lagi atau hapus setelah selesai uji.
-    var_dump($minatValid, $minat, $errors); exit;
+    // var_dump($minatValid, $minat, $errors); exit;
+
+    // Menyimpan input untuk ditampilkan kembali jika gagal (dipakai penuh di Tahap F).
+    $oldInput = [
+        "nama" => $nama,
+        "email" => $email,
+        "semester" => $semesterForm,
+        "tanggal" => $tanggal,
+        "jenis_pesan" => $jenisPesan,
+        "minat" => $minatValid,
+        "prodi" => $prodi,
+        "pesan" => $pesan
+    ];
+
+    if (count($errors) > 0) {
+        // Validasi gagal: simpan pesan kesalahan dan input lama ke session.
+        $_SESSION["form_errors"] = $errors;
+        $_SESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
+    } else {
+        // E.1 Menyiapkan kueri INSERT.
+        $sqlInsert = "INSERT INTO `$namaTabel`
+            (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+        // E.2 Menyiapkan statement.
+        $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+        if ($stmt) {
+            // E.3 Mengikat nilai ke parameter kueri.
+            mysqli_stmt_bind_param(
+                $stmt,
+                "ssisssss",
+                $nama,
+                $email,
+                $semesterValid,
+                $tanggal,
+                $jenisPesan,
+                $minat,
+                $prodi,
+                $pesan
+            );
+
+            // E.4 Menjalankan kueri INSERT.
+            if (mysqli_stmt_execute($stmt)) {
+                $_SESSION["status_validasi"] =
+                    "Data berhasil disimpan ke database.";
+
+                unset($_SESSION["form_errors"]);
+                unset($_SESSION["old_input"]);
+            } else {
+                $_SESSION["form_errors"] = [
+                    "Data gagal disimpan ke database."
+                ];
+
+                $_SESSION["old_input"] = $oldInput;
+                unset($_SESSION["status_validasi"]);
+            }
+
+            // E.5 Menutup statement setelah hasil eksekusi diperiksa.
+            mysqli_stmt_close($stmt);
+        } else {
+            $_SESSION["form_errors"] = [
+                "Kueri penyimpanan data gagal disiapkan."
+            ];
+
+            $_SESSION["old_input"] = $oldInput;
+            unset($_SESSION["status_validasi"]);
+        }
+    }
 }
 // =====================================================================
 // Akhir blok P12 (D.2)
@@ -296,7 +365,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
         <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
       </p>
 
-      <form id="contactForm" class="js-contact-form" data-validation="nonaktif" action="index.php" method="post" novalidate>
+      <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
         <p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
         <div class="form-group">
