@@ -51,7 +51,6 @@ INSERT INTO `tbl_kontak_2622500051` (`id`, `nama`, `email`, `semester`, `tanggal
 (5, 'kitabahagia', 'kitawajibbahagia@gmail.com', 1, '2026-11-16', 'saran', 'HTML, CSS', 'SI', 'gokil'),
 (6, 'selsen', 'sensen@gmail.com', 1, '2026-12-11', 'saran', 'HTML, CSS', 'SI', 'mencoba'),
 (7, 'selsen aldiansyah', 'selsen123@gmail.com', 2, '2026-12-23', 'pertanyaan', 'HTML, CSS', 'TI', 'coba lagi'),
-(8, 'selsen aldiansyah', 'selsen123@gmail.com', 2, '2026-12-23', 'pertanyaan', 'HTML, CSS', 'TI', 'coba lagi');
 
 --
 -- Indexes for dumped tables
