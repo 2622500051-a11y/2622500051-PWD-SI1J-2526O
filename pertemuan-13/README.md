@@ -88,3 +88,21 @@ Aplikasi P13 dapat diakses melalui localhost dan data kontak dapat ditampilkan.
 
 **Catatan kendala:**
 Tidak ada
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Nama basis data: db_pwd_2622500051
+- Nama tabel: tbl_kontak_2622500051
+- Atribut primary key: id
+- Tipe data id: INT
+- AUTO_INCREMENT: Ya
+- Jumlah record saat pemeriksaan: 8
+- Record yang tersedia untuk pengujian: ID 1 sampai 8
+
+Hasil pemeriksaan:
+
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Primary key dan AUTO_INCREMENT sesuai: Ya
+- Record kontak tersedia: Ya
+
+Catatan: Tidak ada
