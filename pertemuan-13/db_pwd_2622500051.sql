@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 02, 2026 at 11:13 PM
+-- Generation Time: Dec 07, 2026 at 11:21 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -50,7 +50,9 @@ INSERT INTO `tbl_kontak_2622500051` (`id`, `nama`, `email`, `semester`, `tanggal
 (4, 'sensen', 'sensen2445@gmail.com', 1, '2026-11-16', 'saran', 'HTML, CSS', 'SI', 'ahaay'),
 (5, 'kitabahagia', 'kitawajibbahagia@gmail.com', 1, '2026-11-16', 'saran', 'HTML, CSS', 'SI', 'gokil'),
 (6, 'selsen', 'sensen@gmail.com', 1, '2026-12-11', 'saran', 'HTML, CSS', 'SI', 'mencoba'),
-(7, 'selsen aldiansyah', 'selsen123@gmail.com', 2, '2026-12-23', 'pertanyaan', 'HTML, CSS', 'TI', 'coba lagi');
+(7, 'selsen aldiansyah', 'selsen123@gmail.com', 2, '2026-12-23', 'pertanyaan', 'HTML, CSS', 'TI', 'coba lagi'),
+(8, 'terelie', 'terelieimut@gmail.com', 2, '2027-02-04', 'saran', 'HTML, CSS', 'SI', 'coba lagi coba lagi'),
+(9, 'novelaaranshie', 'novelaranshie17@gmail.com', 1, '2026-12-12', 'pertanyaan', 'HTML, CSS', 'SI', 'semangat kerja');
 
 --
 -- Indexes for dumped tables
@@ -70,7 +72,7 @@ ALTER TABLE `tbl_kontak_2622500051`
 -- AUTO_INCREMENT for table `tbl_kontak_2622500051`
 --
 ALTER TABLE `tbl_kontak_2622500051`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
