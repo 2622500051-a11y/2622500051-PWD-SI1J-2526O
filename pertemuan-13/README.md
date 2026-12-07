@@ -106,3 +106,25 @@ Hasil pemeriksaan:
 - Record kontak tersedia: Ya
 
 Catatan: Tidak ada
+
+## D.3 Pengujian Tautan Edit dan Pengiriman Primary Key
+
+**Hasil pemeriksaan tautan Edit:**
+
+| ID Record | Tautan Edit | Parameter ID pada URL | Hasil |
+| --- | --- | --- | --- |
+| 1 | Dipilih | `id=1` | Sesuai |
+| 8 | Dipilih | `id=8` | Sesuai |
+
+**Contoh URL yang dihasilkan:**
+
+- Record ID 1: `index.php?id=1#contact`
+- Record ID 8: `index.php?id=8#contact`
+
+**Catatan hasil pengujian:**
+(tulis hasil Anda: parameter id sesuai ID record dan tampilan diarahkan ke bagian Kontak)
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**
+Tidak ada
