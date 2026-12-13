@@ -98,8 +98,7 @@ Tidak ada
 - Atribut primary key: `id`
 - Tipe data `id`: `INT`
 - `AUTO_INCREMENT`: Ya
-- Jumlah record saat pemeriksaan: [isi jumlah]
-- Record yang tersedia untuk pengujian: [isi ID, misalnya 1-10]
+- Jumlah record saat pemeriksaan: [Id-10]
 
 **Hasil pemeriksaan:**
 
@@ -128,3 +127,19 @@ Data dari formulir edit dikirim dengan POST, diperiksa dan divalidasi di server,
 **Status pembelajaran:** Selesai
 
 **Perubahan kode:** Belum ada.
+
+
+## D.1 Pemeriksaan Struktur Formulir Edit
+
+- Berkas yang diperiksa: `index.php`
+- Elemen formulir: `#contactForm`
+- Metode formulir: `POST`
+- Tujuan pengiriman: `index.php`
+- Pencegahan pengiriman pada mode edit: Ditemukan
+- Data lama pada formulir edit: Ditampilkan
+- Tombol formulir tambah: Tersedia
+
+**Hasil pemeriksaan aktual:**
+Mode edit menampilkan data lama dan pengiriman masih dicegah. Mode tambah memiliki tombol Kirim dan Batal.
+
+**Status pemeriksaan:** Selesai
