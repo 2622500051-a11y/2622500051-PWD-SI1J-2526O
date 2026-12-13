@@ -89,3 +89,30 @@ Struktur direktori P14 lengkap dan aplikasi dapat diakses melalui localhost.
 
 **Catatan kendala:**
 Tidak ada
+
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Nama basis data: `db_pwd_2622500051`
+- Nama tabel: `tbl_kontak_2622500051`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: Ya
+- Jumlah record saat pemeriksaan: [isi jumlah]
+- Record yang tersedia untuk pengujian: [isi ID, misalnya 1-10]
+
+**Hasil pemeriksaan:**
+
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Struktur atribut sesuai: Ya
+- Primary key dan `AUTO_INCREMENT` sesuai: Ya
+- Record kontak tersedia: Ya
+
+**Catatan hasil pemeriksaan:**
+Basis data dan tabel tersedia, struktur tabel sesuai, dan data kontak bisa dipakai untuk pengujian.
+
+**Status pemeriksaan:** Berhasil
+
+**Catatan kendala:**
+Tidak ada
