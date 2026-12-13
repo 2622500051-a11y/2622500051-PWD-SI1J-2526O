@@ -287,3 +287,71 @@ Aturan validasi dari baseline sudah sama dengan ketentuan P14, sehingga dipertah
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada
+
+## G.1 Pemeriksaan Keberadaan Record
+
+- Variabel kueri: `$sqlCek`
+- Tabel: `tbl_kontak_2622500051`
+- Kondisi pencarian: `WHERE id = ?`
+- Parameter: `$idUpdate` dengan tipe `i`
+- Variabel hasil pemeriksaan: `$recordAda`
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## G.2 Penyusunan Kueri UPDATE
+
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8
+- Kondisi record: `WHERE id = ?`
+- Penggabungan pilihan minat: `implode(", ", $minatValid)`
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## G.3 Persiapan Kueri UPDATE
+
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Variabel statement: `$stmtUpdate`
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## G.4 Pengikatan Parameter UPDATE
+
+- Fungsi: `mysqli_stmt_bind_param()`
+- String tipe: `ssisssssi`
+- Jumlah parameter: 9, dengan primary key `$idUpdate`
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## G.5 Eksekusi Kueri UPDATE
+
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Pesan keberhasilan: `$_SESSION["status_validasi"]`
+- Pesan kegagalan: `$_SESSION["form_errors"]`
+- Nilai masukan dipertahankan: `$_SESSION["old_input"]`
+- Penutupan statement: `mysqli_stmt_close()`
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+
+- Record tidak ditemukan: Ditangani
+- Kueri UPDATE gagal disiapkan: Ditangani
+- Eksekusi UPDATE gagal dan berhasil: Ditangani
+- Nilai masukan disimpan ketika gagal: Ya
+- Statement ditutup: Ya
+- Kode CREATE tetap dipertahankan: Ya
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada

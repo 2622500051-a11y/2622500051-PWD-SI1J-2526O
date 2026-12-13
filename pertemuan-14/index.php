@@ -254,7 +254,67 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
     } elseif ($aksiForm === "update") {
-        // P14 (F.5): proses UPDATE dikembangkan pada Tahap G.
+        // P14 (G.1): memastikan record dengan primary key tersebut ada.
+        $sqlCek = "SELECT id FROM `$namaTabel` WHERE id = ?";
+        $stmtCek = mysqli_prepare($koneksi, $sqlCek);
+        $recordAda = false;
+
+        if ($stmtCek) {
+            mysqli_stmt_bind_param($stmtCek, "i", $idUpdate);
+
+            if (mysqli_stmt_execute($stmtCek)) {
+                $hasilCek = mysqli_stmt_get_result($stmtCek);
+                $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1;
+
+                if ($hasilCek) mysqli_free_result($hasilCek);
+            }
+
+            mysqli_stmt_close($stmtCek);
+        }
+
+        if (!$recordAda) {
+            $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
+            $_SESSION["old_input"] = $oldInput;
+        } else {
+            // P14 (G.2): menyusun kueri UPDATE.
+            $sqlUpdate = "UPDATE `$namaTabel` SET nama = ?, email = ?, semester = ?, tanggal = ?,
+                jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
+
+            // P14 (G.3): menyiapkan statement.
+            $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+
+            if ($stmtUpdate) {
+                // P14 (G.4): mengikat parameter.
+                mysqli_stmt_bind_param(
+                    $stmtUpdate,
+                    "ssisssssi",
+                    $nama,
+                    $email,
+                    $semesterValid,
+                    $tanggal,
+                    $jenisPesan,
+                    $minat,
+                    $prodi,
+                    $pesan,
+                    $idUpdate
+                );
+
+                // P14 (G.5): menjalankan kueri UPDATE.
+                if (mysqli_stmt_execute($stmtUpdate)) {
+                    $_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
+                    unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+                } else {
+                    $_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
+                    $_SESSION["old_input"] = $oldInput;
+                }
+
+                mysqli_stmt_close($stmtUpdate);
+            } else {
+                // P14 (G.6): kueri gagal disiapkan.
+                $_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+                $_SESSION["old_input"] = $oldInput;
+            }
+        }
     } else {
         // E.1 Menyiapkan kueri INSERT.
         $sqlInsert = "INSERT INTO `$namaTabel`
