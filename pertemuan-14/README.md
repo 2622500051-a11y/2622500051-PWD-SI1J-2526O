@@ -232,3 +232,58 @@ Atribut pencegah pengiriman sudah dihapus dan halaman tetap tampil normal.
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada
+
+## F.1 Pengambilan Data Masukan Formulir
+
+- Sumber data: `$_POST`
+- Data teks: nama, email, semester, tanggal, jenis pesan, program studi, dan pesan
+- Data checkbox: `minat`
+- Pemeriksaan tipe data: `is_string()` dan `is_array()`
+- Pilihan checkbox dibatasi pada `HTML` dan `CSS`
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## F.2 Normalisasi Data Masukan
+
+- Normalisasi teks: `trim()`
+- Pembatasan checkbox: `in_array()`
+- Penghapusan duplikasi: `array_unique()`
+- Penyusunan ulang indeks: `array_values()`
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## F.3 Validasi Data Masukan
+
+Aturan validasi dari baseline sudah sama dengan ketentuan P14, sehingga dipertahankan.
+
+- Nama, email, semester, tanggal: Sesuai
+- Jenis pesan, minat, program studi, pesan: Sesuai
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## F.4 Penyusunan Nilai Masukan
+
+- Nama larik: `$oldInput`
+- Jumlah elemen: 8 (nama, email, semester, tanggal, jenis pesan, minat, program studi, pesan)
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## F.5 Penanganan Kesalahan Validasi
+
+- Pemeriksaan kesalahan: `count($errors) > 0`
+- Pesan kesalahan: `$_SESSION["form_errors"]`
+- Nilai masukan: `$_SESSION["old_input"]`
+- Pesan keberhasilan sebelumnya dihapus dengan `unset()`
+- Cabang UPDATE (`elseif`) dipisahkan dari CREATE (`else`); isi UPDATE dibuat pada Tahap G
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada

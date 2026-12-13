@@ -162,6 +162,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
+    // P14 (F.2): menghilangkan pilihan ganda dan menyusun ulang indeks.
+    $minatValid = array_values(array_unique($minatValid));
+
     // PENGUJIAN SEMENTARA D.3: hapus tanda // di depan baris di bawah untuk
     // melihat hasil normalisasi, lalu beri // lagi atau hapus setelah selesai uji.
     // var_dump($nama, $email, $semesterForm, $tanggal, $jenisPesan, $prodi, $pesan); exit;
@@ -250,6 +253,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION["form_errors"] = $errors;
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
+    } elseif ($aksiForm === "update") {
+        // P14 (F.5): proses UPDATE dikembangkan pada Tahap G.
     } else {
         // E.1 Menyiapkan kueri INSERT.
         $sqlInsert = "INSERT INTO `$namaTabel`
