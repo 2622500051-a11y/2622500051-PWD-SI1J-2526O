@@ -407,3 +407,78 @@ Aturan validasi dari baseline sudah sama dengan ketentuan P14, sehingga dipertah
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada
+
+## I.1 Penyimpanan Nilai Masukan ke Session
+
+`$oldInput` disimpan ke session pada kondisi:
+
+- Validasi gagal: Tersedia
+- Record tidak ditemukan: Tersedia
+- Kueri UPDATE gagal disiapkan: Tersedia
+- Eksekusi UPDATE gagal: Tersedia
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## I.2 Pengambilan Nilai Masukan dari Session
+
+- Pengambilan `$oldInput`: Sesuai
+- Deklarasi `$hasOldInput`: Sesuai
+- Penghapusan `$_SESSION["old_input"]`: Sesuai
+- Urutan penempatan kode: Sesuai
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## I.3 Penentuan Sumber Nilai Formulir
+
+- `$nilaiForm` memakai `$dataEdit` jika record ditemukan dan tidak ada old input: Sesuai
+- `$nilaiForm` memakai `$oldInput` jika old input tersedia: Sesuai
+- `$minatForm` memakai sumber nilai yang sama: Sesuai
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## I.4 Pengujian Pemertahanan Nilai Formulir
+
+- ID record: (isi ID)
+- Nama: (isi nama)
+
+| Elemen formulir | Hasil tampilan |
+| --- | --- |
+| Nama | Sesuai |
+| Email | Sesuai |
+| Semester | Sesuai |
+| Tanggal | Sesuai |
+| Radio jenis pesan | Sesuai |
+| Checkbox minat | Sesuai |
+| Select program studi | Sesuai |
+| Pesan | Sesuai |
+
+Setelah validasi gagal (semester 0), isian yang dikirim ditampilkan kembali.
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:** Tidak ada
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
+
+**Primary key tidak valid:**
+
+- ID yang diuji: 0
+- Pesan kesalahan: Ditampilkan
+- Formulir: Tidak diblokir saat diakses lewat URL (tanpa tombol simpan)
+
+**Record tidak ditemukan:**
+
+- ID yang diuji: 999
+- Pesan kesalahan: Ditampilkan
+- Formulir edit: Ditampilkan
+- Tombol Simpan Perubahan: Tidak ditampilkan
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:** Tidak ada
