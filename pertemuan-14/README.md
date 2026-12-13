@@ -143,3 +143,18 @@ Data dari formulir edit dikirim dengan POST, diperiksa dan divalidasi di server,
 Mode edit menampilkan data lama dan pengiriman masih dicegah. Mode tambah memiliki tombol Kirim dan Batal.
 
 **Status pemeriksaan:** Selesai
+
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: Sudah dihapus
+
+**Hasil pemeriksaan aktual:**
+Atribut pencegah pengiriman sudah dihapus dan halaman tetap tampil normal.
+
+**Status:** Selesai
+
+**Catatan:** Informasi aksi dan primary key ditambahkan pada tahap berikutnya.
