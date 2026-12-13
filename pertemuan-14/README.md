@@ -355,3 +355,55 @@ Aturan validasi dari baseline sudah sama dengan ketentuan P14, sehingga dipertah
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada
+
+## H.1 Memahami Pola PRG
+
+- Metode pengiriman formulir: POST
+- Metode setelah redirect: GET
+- Redirect dengan `header()`, lalu dihentikan dengan `exit`
+- Pesan sementara disimpan dalam session
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## H.2 Penentuan Tujuan Redirect
+
+- Variabel pemeriksaan: `$updateGagal`
+- UPDATE gagal: `index.php?id={id}#contact`
+- UPDATE berhasil atau CREATE: `index.php#contact`
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## H.3 Pemertahanan Konteks Edit
+
+- Kondisi kegagalan UPDATE: Sesuai
+- Primary key disertakan pada tujuan redirect saat gagal: Ya
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## H.4 Penampilan Flash Message
+
+- Pesan kesalahan (`$errors`, `form-feedback-error`): Tersedia
+- Pesan keberhasilan (`$statusValidasi`, `form-feedback-success`): Tersedia
+- Posisi pesan: Sebelum formulir
+- Keluaran diamankan dengan `bersihkan()`
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## H.5 Pengelolaan Flash Message dan Session
+
+- Pengambilan `form_errors`, `status_validasi`, `old_input`: Sesuai
+- Pemeriksaan `$hasOldInput`: Sesuai
+- Pengambilan `blokir_form`: Sesuai
+- Penghapusan session setelah diambil: Sesuai
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada

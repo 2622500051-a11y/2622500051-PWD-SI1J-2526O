@@ -368,7 +368,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     // F.2 PRG: mengarahkan kembali browser ke halaman GET.
-    header("Location: index.php#contact");
+    // P14 (H.2): PRG; konteks edit dipertahankan jika proses UPDATE gagal.
+    $updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
+
+    $tujuan = $updateGagal
+        ? "index.php?id=" . $idUpdate . "#contact"
+        : "index.php#contact";
+
+    header("Location: " . $tujuan);
     exit;
 }
 
@@ -376,11 +383,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+// P14 (H.5)
+$hasOldInput = isset($_SESSION["old_input"]);
+$blokirForm = $_SESSION["blokir_form"] ?? false;
 
 // Menghapus data sementara agar hanya ditampilkan satu kali.
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
+// P14 (H.5)
+unset($_SESSION["blokir_form"]);
 
 // P13 (Bagian G.1): Menentukan mode formulir dan status record.
 $modeEdit = isset($_GET["id"]);
