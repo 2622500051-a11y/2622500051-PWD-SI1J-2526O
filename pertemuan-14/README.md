@@ -116,3 +116,15 @@ Basis data dan tabel tersedia, struktur tabel sesuai, dan data kontak bisa dipak
 
 **Catatan kendala:**
 Tidak ada
+
+
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+
+Materi yang dipelajari: alur UPDATE, pengiriman POST, pemeriksaan aksi, validasi primary key dan data masukan, prepared statement, PRG dan flash message, session, serta verifikasi melalui READ.
+
+**Hasil pemahaman:**
+Data dari formulir edit dikirim dengan POST, diperiksa dan divalidasi di server, lalu disimpan dengan UPDATE berdasarkan ID. Setelah itu halaman dialihkan dan hasilnya dicek pada daftar kontak. Jika gagal, isian pengguna dipertahankan.
+
+**Status pembelajaran:** Selesai
+
+**Perubahan kode:** Belum ada.
