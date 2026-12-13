@@ -98,7 +98,8 @@ Tidak ada
 - Atribut primary key: `id`
 - Tipe data `id`: `INT`
 - `AUTO_INCREMENT`: Ya
-- Jumlah record saat pemeriksaan: [Id-10]
+- Jumlah record saat pemeriksaan: 10
+- Record yang tersedia untuk pengujian: ID 1-10
 
 **Hasil pemeriksaan:**
 
@@ -158,3 +159,27 @@ Atribut pencegah pengiriman sudah dihapus dan halaman tetap tampil normal.
 **Status:** Selesai
 
 **Catatan:** Informasi aksi dan primary key ditambahkan pada tahap berikutnya.
+
+## D.3 Menambahkan Aksi Formulir dan Primary Key
+
+- Berkas: `index.php`
+- Lokasi penambahan: Setelah pembuka `<form>`, sebelum `form-feedback`
+- Input tersembunyi `aksi`: Sudah ditambahkan
+- Input tersembunyi `id` pada mode edit: Sudah ditambahkan
+- Formulir edit: `aksi` = update, `id` = sesuai record yang dipilih
+- Formulir tambah: `aksi` = tambah
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+
+- Formulir tambah: tombol Kirim dan Batal ditampilkan
+- Formulir edit: tombol Simpan Perubahan dan tautan Batal ditampilkan
+- Tujuan tautan Batal: Sesuai (`index.php#contact`)
+- Record tidak ditemukan: tombol pengiriman tidak ditampilkan
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
