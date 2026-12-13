@@ -183,3 +183,52 @@ Atribut pencegah pengiriman sudah dihapus dan halaman tetap tampil normal.
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada
+
+## E.1 Pemeriksaan Metode Permintaan
+
+- Berkas: `index.php`
+- Pemeriksaan: `$_SERVER["REQUEST_METHOD"] === "POST"`
+- Kondisi pemeriksaan: Tetap tersedia
+- Posisi pemeriksaan: Sebelum pemrosesan data formulir
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## E.2 Pemeriksaan Aksi Formulir
+
+- Variabel aksi: `$aksiForm`
+- Nilai yang diizinkan: `tambah` dan `update`
+- Pemeriksaan menggunakan: `in_array()`
+- Penanganan aksi tidak valid: session, redirect, dan `exit`
+- Nilai aksi sesuai dengan input tersembunyi pada formulir
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## E.3 Validasi Primary Key
+
+- Variabel masukan: `$idInput`
+- Variabel hasil validasi: `$idUpdate`
+- Sumber nilai: `$_POST["id"]`
+- Fungsi validasi: `FILTER_VALIDATE_INT` dengan batas minimum 1
+- Validasi hanya dijalankan untuk aksi `update`
+- Penanganan ID tidak valid: session, redirect, dan `exit`
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+
+- Aksi formulir tidak valid: Ditangani
+- Primary key tidak valid: Ditangani
+- Pesan kesalahan disimpan melalui session: Ya
+- Redirect dilakukan: Ya
+- Pemrosesan dihentikan menggunakan `exit`: Ya
+- Urutan pemeriksaan: Sesuai (diperiksa dari kode, pengujian langsung dilakukan setelah alur UPDATE selesai)
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
