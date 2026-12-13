@@ -1,4 +1,4 @@
-# pertemuan-14# PWD - Pertemuan 14 (UPDATE II)
+# PWD - Pertemuan 14 (UPDATE II)
 
 ## Identitas Pengembangan
 
@@ -32,3 +32,21 @@ CREATE dan READ tetap dipertahankan. DELETE tidak dibahas di P14.
 - Fokus: validasi dan penyimpanan perubahan data.
 - Status: ruang lingkup sudah dipahami.
 - Perubahan kode: belum ada.
+
+
+## B.1 Pemeriksaan Artefak P13
+
+- Direktori sumber: `pertemuan-13/`
+- Status aplikasi: Dapat dijalankan
+- Tampilan profil dan navigasi: Berfungsi
+- Fitur READ: Data berhasil ditampilkan
+- Formulir edit: Data record berhasil ditampilkan
+- Fitur CREATE: Berhasil
+
+**Catatan hasil pemeriksaan:**
+Aplikasi P13 dapat dijalankan melalui localhost. Daftar data kontak tampil, formulir edit terisi sesuai data yang dipilih, dan formulir tambah dapat menyimpan data baru.
+
+**Status pemeriksaan:** Berhasil
+
+**Catatan kendala:**
+Tidak ada
