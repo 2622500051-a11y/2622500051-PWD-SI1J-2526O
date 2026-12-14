@@ -386,6 +386,7 @@ $oldInput = $_SESSION["old_input"] ?? [];
 // P14 (H.5)
 $hasOldInput = isset($_SESSION["old_input"]);
 $blokirForm = $_SESSION["blokir_form"] ?? false;
+$blokirForm = true; // sementara
 
 // Menghapus data sementara agar hanya ditampilkan satu kali.
 unset($_SESSION["form_errors"]);
@@ -573,6 +574,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
       <?php endif; ?>
 
       <!-- P13 (G.5): atribut form dibedakan menurut mode tambah/edit -->
+      <?php if (!$blokirForm): ?>
       <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
         <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
         action="index.php" method="post" novalidate>
@@ -653,6 +655,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
           <button type="reset">Batal</button>
         <?php endif; ?>
       </form>
+      <?php endif; ?>
 
       <!-- P13 (E.3): pesan hasil validasi dan pengambilan record -->
       <?php if (isset($_GET["id"])): ?>

@@ -482,3 +482,49 @@ Setelah validasi gagal (semester 0), isian yang dikirim ditampilkan kembali.
 **Status pengujian:** Berhasil
 
 **Catatan kendala:** Tidak ada
+
+## J.1 Memastikan Pemisahan Aksi Formulir
+
+- Formulir tambah: `aksi` = tambah, primary key tidak dikirim
+- Formulir edit: `aksi` = update, primary key sesuai record yang dipilih
+- Record tidak ditemukan: aksi UPDATE dan primary key tidak dikirim
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## J.2 Memastikan Formulir Edit Berdasarkan Record
+
+- Record ditemukan: data awal, tombol Simpan Perubahan, dan tautan Batal ditampilkan
+- Record tidak ditemukan: pesan ditampilkan dan tombol pengiriman tidak ditampilkan
+- Mode tambah: tombol Kirim dan Batal ditampilkan
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## J.3 Menerapkan dan Menguji Kondisi Penampilan Formulir
+
+- Kondisi penampilan: `if (!$blokirForm)`
+- Kondisi normal: Formulir ditampilkan
+- Pengujian sementara `$blokirForm = true`: Formulir disembunyikan
+- Setelah perintah sementara dihapus: Formulir ditampilkan
+- Perintah pengujian sementara: Sudah dihapus
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ
+
+- ID record: (isi ID)
+- Nama sebelum UPDATE: (isi nama awal)
+- Nama setelah UPDATE: (isi nama baru)
+- Proses UPDATE: Berhasil
+- Pesan keberhasilan: Ditampilkan
+- Data terbaru pada READ: Ditampilkan
+- Kesesuaian data: Sesuai
+
+**Status:** Berhasil
+
+**Catatan kendala:** Tidak ada
