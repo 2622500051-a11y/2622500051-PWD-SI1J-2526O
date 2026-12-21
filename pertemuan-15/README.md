@@ -97,8 +97,8 @@ tabel tidak termasuk dalam pembahasan P15.
 - Atribut primary key: `id`
 - Tipe data `id`: `INT`
 - `AUTO_INCREMENT`: [Ya/Tidak]
-- Jumlah record saat pemeriksaan: [11]
-- Record yang tersedia untuk pengujian: [11]
+- Jumlah record saat pemeriksaan: [12]
+- Record yang tersedia untuk pengujian: [12]
 
 **Hasil pemeriksaan:**
 
@@ -173,3 +173,12 @@ tabel tidak termasuk dalam pembahasan P15.
 - Pengujian validasi primary key: Berhasil.
 - Pengujian CREATE, READ, dan UPDATE setelah penambahan DELETE: Berhasil.
 - Status: Selesai.
+
+### H. Persiapan UAS
+
+- Ruang lingkup: Pengembangan aplikasi CRUD satu tabel.
+- Materi: HTML, CSS, PHP, MySQLi, validasi, session, PRG, dan Git/GitHub.
+- Durasi UAS: 100 menit.
+- Lingkungan pengerjaan: Laragon dan localhost.
+- Pengumpulan: Repositori GitHub dan LMS.
+- Status: Persiapan teknis dan materi telah diperiksa.
