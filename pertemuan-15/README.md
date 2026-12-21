@@ -75,7 +75,7 @@ tabel tidak termasuk dalam pembahasan P15.
 - MySQL: Berjalan
 
 **Alamat aplikasi P15:**
-`http://localhost/2622500051-PWD-SI1J-2526O/pertemuan-15/`
+`http://localhost/2622500051-PWD-SI1J-2526O/pertemuan-15/index.php`
 
 **Hasil pengujian aplikasi:**
 
@@ -89,3 +89,28 @@ tabel tidak termasuk dalam pembahasan P15.
 **Status pemeriksaan:** Berhasil
 
 **Catatan kendala:** Tidak ada.
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Nama basis data: `db_pwd_2622500051`
+- Nama tabel: `tbl_kontak_2622500051`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: [Ya/Tidak]
+- Jumlah record saat pemeriksaan: [11]
+- Record yang tersedia untuk pengujian: [11]
+
+**Hasil pemeriksaan:**
+
+- Basis data tersedia: [Ya/Tidak]
+- Tabel kontak tersedia: [Ya/Tidak]
+- Struktur atribut sesuai: [Ya/Tidak]
+- Primary key dan `AUTO_INCREMENT` sesuai: [Ya/Tidak]
+- Record kontak tersedia: [Ya/Tidak]
+
+**Catatan hasil pemeriksaan:**
+[Tulis hasil pemeriksaanmu.]
+
+**Status pemeriksaan:** [Berhasil/Belum berhasil]
+
+**Catatan kendala:** [Kendala atau "Tidak ada".]
