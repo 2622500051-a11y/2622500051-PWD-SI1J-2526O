@@ -49,6 +49,43 @@ tabel tidak termasuk dalam pembahasan P15.
 
 [Tuliskan hasil pemeriksaan aktual aplikasi P14.]
 
-**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Status pemeriksaan:** [Berhasil]
 
-**Catatan kendala:** [Tuliskan kendala atau "Tidak ada".]
+**Catatan kendala:** ["Tidak ada".]
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+
+**Lokasi direktori proyek:**
+`C:\laragon\www\2622500051-PWD-SI1J-2526O\pertemuan-15\`
+
+**Hasil pemeriksaan struktur direktori:**
+
+- `index.php`: Tersedia
+- `fungsi.php`: Tersedia
+- `koneksi.php`: Tersedia
+- `script.js`: Tersedia
+- `style.css`: Tersedia
+- `README.md`: Tersedia
+- `db_pwd_2622500051.sql`: Tersedia (salinan P14, akan diekspor ulang di akhir P15)
+- `img/foto-profil.jpg`: Tersedia
+
+**Hasil pemeriksaan layanan:**
+
+- Apache: Berjalan
+- MySQL: Berjalan
+
+**Alamat aplikasi P15:**
+`http://localhost/2622500051-PWD-SI1J-2526O/pertemuan-15/`
+
+**Hasil pengujian aplikasi:**
+
+- Halaman utama: Dapat diakses
+- Tampilan profil dan navigasi: Sesuai
+- Penyajian data kontak: Data berhasil ditampilkan
+
+**Catatan hasil pemeriksaan:**
+[Tulis hasil pemeriksaanmu.]
+
+**Status pemeriksaan:** Berhasil
+
+**Catatan kendala:** Tidak ada.
